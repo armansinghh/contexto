@@ -1,0 +1,53 @@
+# virtual env
+backend/venv/
+backend/env/
+
+# py compiled bytecode
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# local DB (ChromaDB)
+backend/contexto_db/
+*.db
+*.sqlite3
+
+
+
+# dependencies
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/versions
+
+# Testing Logs
+frontend/coverage/
+
+# Next.js build and production logs
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
+
+# vercel
+frontend/.vercel/
+  
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+frontend/.env*
+*.pem
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
