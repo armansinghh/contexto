@@ -20,20 +20,29 @@ collection = chroma_client.get_or_create_collection(
 )
 
 def add_document_to_db(filename: str, raw_text: str):
-    
+
     from app.utils import chunk_text
 
     chunks = chunk_text(raw_text)
-    
-    ids=[]
-    metadatas=[]
+
+    documents = []
+    ids = []
+    metadatas = []
 
     for idx, chunk in enumerate(chunks):
+        documents.append(chunk["text"])
         ids.append(f"{filename}_chunk_{idx}")
-        metadatas.append({"source": filename, "chunk_index": idx})
+        metadatas.append({
+            "source": filename,
+            "chunk_index": idx,
+            "start_sentence": chunk["start_sentence"],
+            "end_sentence": chunk["end_sentence"],
+            "start_char": chunk["start_char"],
+            "end_char": chunk["end_char"],
+        })
 
     collection.add(
-        documents=chunks,
+        documents=documents,
         ids=ids,
         metadatas=metadatas
     )
